@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Auditoria{% endblock %}
+{% block content %}
+<div class="glass-card p-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3 mb-4">
+        <div>
+            <h4>Logs de Auditoria</h4>
+            <p class="text-muted">Filtre por módulo ou data para investigar ações no sistema.</p>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+            <input type="text" id="auditModule" class="form-control" placeholder="Módulo">
+            <input type="date" id="auditDate" class="form-control">
+            <button class="btn btn-primary" id="auditFilterBtn">Filtrar</button>
+        </div>
+    </div>
+    <div class="table-responsive table-glass">
+        <table class="table table-borderless align-middle">
+            <thead>
+                <tr>
+                    <th>Usuário</th>
+                    <th>Ação</th>
+                    <th>Tabela</th>
+                    <th>Registro</th>
+                    <th>Data</th>
+                </tr>
+            </thead>
+            <tbody id="auditTable"></tbody>
+        </table>
+    </div>
+</div>
+<script>
+    async function loadAudit() {
+        try {
+            const modulo = document.getElementById('auditModule').value;
+            const date = document.getElementById('auditDate').value;
+            let url = 'http://localhost:8000/api/auditoria/';
+            const params = new URLSearchParams();
+            if (modulo) params.set('modulo', modulo);
+            if (date) params.set('date', date);
+            if ([...params].length) url += `?${params.toString()}`;
+            const response = await fetch(url);
+            if (!response.ok) throw new Error('API indisponível');
+            const data = await response.json();
+            document.getElementById('auditTable').innerHTML = data.results.map(item => `
+                <tr>
+                    <td>${item.user}</td>
+                    <td>${item.acao}</td>
+                    <td>${item.tabela}</td>
+                    <td>${item.registro_id}</td>
+                    <td>${new Date(item.timestamp).toLocaleString('pt-BR')}</td>
+                </tr>
+            `).join('');
+        } catch (error) {
+            showToast('API indisponível', 'warning');
+            document.getElementById('auditTable').innerHTML = '<tr><td colspan="5">Erro ao carregar registros.</td></tr>';
+        }
+    }
+
+    document.getElementById('auditFilterBtn').addEventListener('click', loadAudit);
+    loadAudit();
+</script>
+{% endblock %}

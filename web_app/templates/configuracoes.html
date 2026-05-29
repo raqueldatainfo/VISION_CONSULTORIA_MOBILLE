@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Configurações{% endblock %}
+{% block content %}
+<div class="glass-card p-4">
+    <h4>Configurações do sistema</h4>
+    <form class="settings-form mt-4">
+        <div class="row g-4">
+            <div class="col-12 col-md-6">
+                <label class="form-label">Servidor de API</label>
+                <input type="text" class="form-control" value="http://localhost:8000/api/">
+            </div>
+            <div class="col-12 col-md-6">
+                <label class="form-label">Modo de operação</label>
+                <select class="form-select">
+                    <option selected>Produção</option>
+                    <option>Desenvolvimento</option>
+                </select>
+            </div>
+            <div class="col-12 col-md-6">
+                <label class="form-label">Notificações</label>
+                <select class="form-select">
+                    <option selected>Ativado</option>
+                    <option>Desativado</option>
+                </select>
+            </div>
+            <div class="col-12 col-md-6">
+                <label class="form-label">Frequência de atualização</label>
+                <select class="form-select">
+                    <option selected>1 seg</option>
+                    <option>5 seg</option>
+                    <option>15 seg</option>
+                </select>
+            </div>
+        </div>
+        <div class="mt-4">
+            <button type="button" class="btn btn-primary">Salvar alterações</button>
+            <button type="button" class="btn btn-outline-light">Restaurar padrão</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

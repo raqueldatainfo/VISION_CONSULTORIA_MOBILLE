@@ -102,7 +102,7 @@ st.markdown(
         }
 
         .stApp {
-            background-image: url('static/images/vision_bg.jpg');
+            background-image: url("/static/images/log Vision.png");
             background-size: cover;
             background-position: center center;
             background-attachment: fixed;
@@ -158,7 +158,10 @@ st.markdown(
             border-radius: 999px;
             border: 1px solid rgba(255,255,255,0.18);
             padding: 1rem;
-            background: rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.12);
+            background-image: url("/static/images/log Vision.png");
+            background-size: cover;
+            background-position: center;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -209,6 +212,8 @@ st.markdown(
             background: rgba(6, 16, 36, 0.88);
             box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
             border: 1px solid rgba(94, 220, 255, 0.12);
+            max-width: 1180px;
+            margin: 0 auto;
         }
 
         .sidebar .sidebar-content {
@@ -220,7 +225,11 @@ st.markdown(
             background: linear-gradient(135deg, #16b2ff 0%, #3fe5ff 100%) !important;
             color: #02101c !important;
             border: none;
+            border-radius: 14px;
             box-shadow: 0 12px 24px rgba(8, 129, 178, 0.28);
+            min-height: 52px;
+            padding: 0.95rem 1.4rem;
+            font-size: 1rem;
             transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
 
@@ -230,10 +239,12 @@ st.markdown(
         }
 
         .stTextInput>div>div>input,
-        .stSelectbox>div>div>div>div>span {
-            background: rgba(255,255,255,0.04) !important;
+        .stSelectbox>div>div>div>div>span,
+        .stTextArea>div>textarea {
+            background: rgba(255,255,255,0.05) !important;
             color: var(--text) !important;
-            border: 1px solid rgba(94, 220, 255, 0.18) !important;
+            border: 1px solid rgba(94, 220, 255, 0.2) !important;
+            border-radius: 16px !important;
         }
 
         .stDataFrame table {
@@ -260,6 +271,7 @@ st.markdown(
             background: rgba(8, 17, 40, 0.82) !important;
             border: 1px solid rgba(94, 220, 255, 0.16);
             box-shadow: 0 16px 30px rgba(0, 0, 0, 0.24);
+            border-radius: 22px !important;
         }
 
         .glow {
@@ -269,6 +281,74 @@ st.markdown(
         @keyframes glow {
             0%, 100% { box-shadow: 0 0 16px rgba(29, 211, 255, 0.2); }
             50% { box-shadow: 0 0 32px rgba(29, 211, 255, 0.35); }
+        }
+
+        @media (max-width: 960px) {
+            .hero-banner {
+                padding: 2rem 1rem;
+                min-height: auto;
+            }
+
+            .hero-card {
+                padding: 1.8rem 1.5rem;
+            }
+
+            .hero-header {
+                gap: 1rem;
+                justify-content: center;
+            }
+
+            .hero-title {
+                font-size: 2.4rem;
+            }
+
+            .stButton>button {
+                width: 100%;
+            }
+
+            .block-container {
+                padding: 1.6rem 1.2rem 2rem;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .main, .block-container {
+                padding: 1rem 0.9rem 1.5rem;
+            }
+
+            .hero-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+                letter-spacing: 0.12rem;
+            }
+
+            .hero-subtitle,
+            .hero-note {
+                max-width: 100%;
+            }
+
+            .hero-logo {
+                width: 90px;
+                height: 90px;
+                padding: 0.85rem;
+            }
+
+            .stButton>button {
+                min-height: 60px;
+                font-size: 1.05rem;
+            }
+
+            .stMetric,
+            .stExpander,
+            .stDataFrame table,
+            .stTabs [data-baseweb="tab"] {
+                border-radius: 18px !important;
+            }
         }
     </style>
     """,

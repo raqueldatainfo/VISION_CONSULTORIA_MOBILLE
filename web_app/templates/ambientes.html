@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Ambientes{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-12">
+        <div class="glass-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4>Monitoramento de Ambientes</h4>
+                <p class="text-muted">Visualize ocupação e vagas disponíveis.</p>
+            </div>
+            <div class="row gy-4" id="ambienteGrid"></div>
+        </div>
+    </div>
+</div>
+<script>
+    async function loadAmbientes() {
+        try {
+            const response = await fetch('http://localhost:8000/api/ambientes/');
+            if (!response.ok) throw new Error('API indisponível');
+            const data = await response.json();
+            const container = document.getElementById('ambienteGrid');
+            container.innerHTML = data.results.map(item => `
+                <div class="col-12 col-md-6 col-xl-4">
+                    <div class="glass-card p-4 ambiente-card">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h5>${item.nome}</h5>
+                            <span class="badge bg-primary">${item.vagas_livres} vagas</span>
+                        </div>
+                        <p class="mb-3 text-muted">${item.descricao || 'Sem descrição disponível.'}</p>
+                        <div class="progress progress-glass mb-2">
+                            <div class="progress-bar" role="progressbar" style="width: ${item.lotacao_atual / Math.max(item.capacidade_total, 1) * 100}%" aria-valuenow="${item.lotacao_atual}" aria-valuemin="0" aria-valuemax="${item.capacidade_total}"></div>
+                        </div>
+                        <small>${item.lotacao_atual} de ${item.capacidade_total} ocupados</small>
+                    </div>
+                </div>
+            `).join('');
+        } catch (error) {
+            showToast('API indisponível', 'warning');
+        }
+    }
+    loadAmbientes();
+</script>
+{% endblock %}
